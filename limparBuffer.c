@@ -1,3 +1,12 @@
+/*  
+    Autor:Yago gabriel  
+    Data:29/10/2026
+    Equipe: Suellen Assunção Rodrigues        RA: 436912-2026
+            Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Objetivo: Criar um sistema para gerenciar contas correntes e movimentação bancaria.
+    Subfunção: Coordenadas de onde o cursor deve estar
+*/
+
 #include <stdio.h>
 #include "funcoes.h"
 
@@ -6,9 +15,9 @@ void limparBuffer(void)
 {
     int caractere;
 
-    while ((caractere = getchar()) != '\n' &&
-      caractere != EOF)
+    while ((caractere = getchar()) != '\n' &&caractere != EOF)
     {
+        
         /* Descarta os caracteres restantes da entrada. */
     }
 }
