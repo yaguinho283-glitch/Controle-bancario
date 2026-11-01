@@ -10,6 +10,8 @@
 
 #ifdef INTERFACE_H
 #define INTERFACE_H
+#include "funcoes.h"
+
 
 void tela();
 
