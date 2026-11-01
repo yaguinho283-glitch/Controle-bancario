@@ -1,0 +1,71 @@
+/*  
+    Autor:Yago Gabriel  
+    Data:01/11/2026
+    Equipe: Suellen Assunção Rodrigues        RA: 436912-2026
+            Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Objetivo: Criar um sistema para gerenciar contas correntes e movimentação bancaria.
+    Subfunção: é onde terá o codigo de funcionamento
+*/
+
+
+#include "contas.h"
+
+void gravar(tipoLista *l)
+{
+  FILE *ptr;
+  char *filename = "Contas.dat";
+  char *modogravacao = "wb";
+  TipoApontador p;
+  dadosConta dadinho;
+  ptr = fopen(filename, modogravacao);
+  if (ptr == NULL)
+  {
+    return;
+  }
+  p = l->primeiro;
+  while (p != NULL)
+  {
+    dadinho = p->conteudo;
+    fwrite(&dadinho, sizeof(dadinho), 1, ptr);
+    p = p->proximo;
+  }
+  fclose(ptr);
+}
+
+void leitura(tipoLista *l)
+{
+  FILE *ptr;
+  char *filename = "Contas.dat";
+  char *modogravacao = "rb";
+  TipoApontador p;
+  dadosConta dadinho;
+  l->primeiro = NULL;
+  l->ultimo = NULL;
+  ptr = fopen(filename, modogravacao);
+  if (ptr == NULL)
+  {
+    return;
+  }
+  while (fread(&dadinho, sizeof(dadinho), 1, ptr) == 1)
+  {
+    p = (TipoApontador)malloc(sizeof(dado));
+    if (p == NULL) {
+      return;
+    }
+    p->conteudo = dadinho;
+    p->proximo = NULL;
+    p->anterior = NULL;
+    if (l->primeiro == NULL)
+    {
+      l->primeiro = p;
+      l->ultimo = p;
+    }
+    else
+    {
+      l->ultimo->proximo = p;
+      p->anterior = l->ultimo;
+      l->ultimo = p;
+    }
+  }
+  fclose(ptr);
+}
