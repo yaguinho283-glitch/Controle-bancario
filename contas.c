@@ -117,17 +117,18 @@ void por_final(tipoLista *l, dadosConta conta)
 {
   TipoApontador p;
   p = (TipoApontador)malloc(sizeof(dado));
-  if (p == NULL){
+  if (p == NULL)
+  {
     return;
   }
   p->conteudo = conta;
   p->proximo = NULL;
-  p->anterior = NULL;
 
   if (l->primeiro == NULL)
   {
     l->primeiro = p;
     l->ultimo = p;
+    p->anterior = NULL;
   }
   else
   {
@@ -135,4 +136,26 @@ void por_final(tipoLista *l, dadosConta conta)
     p->anterior = l->ultimo;
     l->ultimo = p;
   }
+}
+
+void por_inicio(tipoLista *l, dadosConta conta)
+{
+  TipoApontador p;
+  p = (TipoApontador)malloc(sizeof(dado));
+  if (p == NULL)
+  {
+    return;
+  }
+  p->conteudo = conta;
+  p->anterior = NULL;
+  p->proximo = l->primeiro;
+  if (l->primeiro != NULL)
+  {
+    l->primeiro->anterior = p;
+  }
+  else
+  {
+    l->ultimo = p;
+  }
+  l->primeiro = p;
 }

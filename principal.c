@@ -37,6 +37,8 @@ int main()
           por_final(&lista, contas);
           break;
         case 2:
+        contas = pegar_informacao();
+        por_inicio(&lista , contas);
           break;
         case 3:
           break;

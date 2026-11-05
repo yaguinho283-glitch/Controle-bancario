@@ -23,7 +23,7 @@ typedef struct
   float vl_limite;
   int status;
 } dadosConta;
-
+  
 typedef struct dado *TipoApontador;
 
 typedef struct dado
@@ -45,4 +45,6 @@ void leitura(tipoLista *l);
 
 dadosConta pegar_informacao(void);
 void por_final(tipoLista *l, dadosConta contas);
+void por_inicio(tipoLista *l, dadosConta contas);
+
 #endif
