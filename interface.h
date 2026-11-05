@@ -14,6 +14,7 @@
 
 
 void tela();
-
+void menuPrincipal();
+void telaBancaria();
 
 #endif
