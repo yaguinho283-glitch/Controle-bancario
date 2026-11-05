@@ -159,3 +159,94 @@ void por_inicio(tipoLista *l, dadosConta conta)
   }
   l->primeiro = p;
 }
+
+int pedir_numero(char *msg)
+{
+  int number;
+  system("cls");
+  tela();
+  gotoxy(10, 8);
+  printf("%s", msg);
+  scanf("%d", &number);
+  limparBuffer();
+  return number;
+}
+
+void por_posicao(tipoLista *l, dadosConta conta, int posicao)
+{
+  TipoApontador p, interior;
+  int i;
+  if (posicao <= 1 || l->primeiro == NULL)
+  {
+    por_inicio(l, conta);
+    return;
+  }
+  interior = l->primeiro;
+  for (i = 1; i < posicao - 1 && interior->proximo != NULL; i++)
+  {
+    interior = interior->proximo;
+  }
+  if (interior->proximo == NULL)
+  {
+    por_final(l, conta);
+    return;
+  }
+  p = (TipoApontador)malloc(sizeof(dado));
+  if (p == NULL)
+  {
+    return;
+  }
+  p->conteudo = conta;
+  p->anterior = interior;
+  p->proximo = interior->proximo;
+  p->proximo->anterior = p;
+  interior->proximo = p;
+}
+
+void remover_final(tipoLista *l)
+{
+  gotoxy(1, 3);
+  printf("|                                               Remover                                                |");
+  TipoApontador p, removido;
+  if (l->primeiro == NULL)
+  {
+    return;
+  }
+  if (l->primeiro == l->ultimo)
+  {
+    l->primeiro = NULL;
+    l->ultimo = NULL;
+    return;
+  }
+  p = l->primeiro;
+  while (p->proximo != l->ultimo)
+  {
+    p = p->proximo;
+  }
+  removido = l->ultimo;
+  p->proximo = NULL;
+  l->ultimo = p;
+  free(removido);
+}
+
+
+void remover_inicio(tipoLista * l){
+  gotoxy(1, 3);
+  printf("|                                               Remover                                                |");
+  TipoApontador p;
+  if (l->primeiro == NULL) {
+    return;
+  }
+
+  
+  p = l->primeiro;
+  l->primeiro = p->proximo;
+  if(l->primeiro != NULL) {
+    l->primeiro->anterior = NULL;
+  }  else {
+    l->ultimo = NULL;
+  }
+  
+
+  free(p);
+}

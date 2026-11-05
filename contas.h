@@ -46,5 +46,8 @@ void leitura(tipoLista *l);
 dadosConta pegar_informacao(void);
 void por_final(tipoLista *l, dadosConta contas);
 void por_inicio(tipoLista *l, dadosConta contas);
-
+int pedir_numero(char *msg);
+void por_posicao(tipoLista *l,dadosConta conta, int posicao);
+void remover_final(tipoLista *l);
+remover_inicio(tipoLista *l);
 #endif

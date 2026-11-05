@@ -41,14 +41,16 @@ int main()
         por_inicio(&lista , contas);
           break;
         case 3:
+        int posicao = pedir_numero("Posicao....:");
+        contas = pegar_informacao();
+        por_posicao(&lista, contas, posicao);
           break;
-
         case 4:
+          remover_final(&lista);
           break;
-
         case 5:
+        remover_inicio(&lista);
           break;
-
         case 6:
           break;
 
