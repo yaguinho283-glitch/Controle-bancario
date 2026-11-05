@@ -8,13 +8,14 @@
 */
 
 
-#ifdef INTERFACE_H
+#ifndef INTERFACE_H
 #define INTERFACE_H
-#include "funcoes.h"
+#include <stdio.h>
 
 
 void tela();
 void menuPrincipal();
 void telaBancaria();
+void telaCliente();
 
 #endif

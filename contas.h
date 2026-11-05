@@ -1,8 +1,7 @@
 /*
     Autor:Yago Gabriel
     Data:01/11/2026
-    Equipe: Suellen Assunção Rodrigues        RA: 436912-2026
-            Yago Gabriel Magalhães Cavalheiro RA:440875-2026
+    Equipe:Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: Criar um sistema para gerenciar contas correntes e movimentação bancaria.
     Subfunção: Chamar as funções da conta, onde ficara guardado funções essenciais para o funcionamento do codigo, é a estrutura de contas
 */
@@ -19,8 +18,10 @@ typedef struct
   char banco[50];
   int agencia;
   int nm_conta;
+  char tipo[20];
   float vl_saldo;
   float vl_limite;
+  int status;
 } dadosConta;
 
 typedef struct dado *TipoApontador;
@@ -38,11 +39,10 @@ typedef struct
   TipoApontador ultimo;
 } tipoLista;
 
-void gravar(tipoLista *l)
-{
-}
+void gravar(tipoLista *l);
 
-void leitura(tipoLista *l)
-{
-}
+void leitura(tipoLista *l);
+
+dadosConta pegar_informacao(void);
+void por_final(tipoLista *l, dadosConta contas);
 #endif

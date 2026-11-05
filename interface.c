@@ -7,7 +7,9 @@
     Subfunção: È a interface, parte que iremos visualizar o projeto todo, o escolpo dele
 */
 
+#include <stdio.h>
 #include "interface.h"
+#include "funcoes.h"
 
 void tela()
 {
@@ -66,4 +68,24 @@ void telaBancaria()
   printf("8 - Consultar Contas Bancarias");
   gotoxy(13, 18);
   printf("9 - Retornar ao Menu Anterior");
+}
+
+void telaCliente()
+{
+  gotoxy(12, 8);
+  printf("Codigo da Conta:.");
+  gotoxy(10, 10);
+  printf("Banco...........:");
+  gotoxy(10, 11);
+  printf("Agencia.........:");
+  gotoxy(10, 12);
+  printf("Numero da Conta.:");
+  gotoxy(10, 13);
+  printf("Tipo da Conta...:");
+  gotoxy(10, 14);
+  printf("Saldo...........:");
+  gotoxy(10, 15);
+  printf("Limite..........:");
+  gotoxy(10, 16);
+  printf("Status Conta....:");
 }
