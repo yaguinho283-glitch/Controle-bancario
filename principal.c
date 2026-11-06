@@ -52,8 +52,8 @@ int main()
         remover_inicio(&lista);
           break;
         case 6:
+        remover_posicao(&lista, posicao);
           break;
-
         case 7:
           break;
 
