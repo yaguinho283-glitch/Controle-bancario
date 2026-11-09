@@ -1,9 +1,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "interface.h"
-#include "contas.h"
-#include "movimentacoes.h"
 #include "funcoes.h"
 
 int main()

@@ -48,28 +48,3 @@ dadosConta pegar_informacao()
   limparBuffer();
   return contas;
 }
-
-void por_final(tipoLista *l, dadosConta conta)
-{
-  TipoApontador p;
-  p = (TipoApontador)malloc(sizeof(dado));
-  if (p == NULL)
-  {
-    return;
-  }
-  p->conteudo = conta;
-  p->proximo = NULL;
-
-  if (l->primeiro == NULL)
-  {
-    l->primeiro = p;
-    l->ultimo = p;
-    p->anterior = NULL;
-  }
-  else
-  {
-    l->ultimo->proximo = p;
-    p->anterior = l->ultimo;
-    l->ultimo = p;
-  }
-}
