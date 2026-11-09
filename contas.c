@@ -10,6 +10,7 @@
 #include "contas.h"
 #include "interface.h"
 #include "funcoes.h"
+#include <conio.h>
 
 void gravar(tipoLista *l)
 {
@@ -296,7 +297,7 @@ void alterar(tipoLista *l)
         printf("Lista vazia!");
         return;
     }
-
+    gotoxy(2,25);
     codigo = pedir_numero("Digite o codigo da conta que deseja alterar:");
 
     p = l->primeiro;
@@ -312,28 +313,38 @@ void alterar(tipoLista *l)
 
     system("cls");
     tela();
-
-    printf("\nDigite o novo banco: ");
-    scanf(" %49[^\n]", p->conteudo.banco);
+    telaCliente();
+    
+    gotoxy(29, 8);
+    scanf(" %49[^\n]", &p->conteudo.banco);
     limparBuffer();
 
-    printf("Digite a nova agencia: ");
+    gotoxy(27, 10);
     scanf("%d", &p->conteudo.agencia);
     limparBuffer();
 
-    printf("Digite o novo numero da conta: ");
+    gotoxy(27, 12);
     scanf("%d", &p->conteudo.nm_conta);
     limparBuffer();
 
-    printf("Digite o novo saldo: ");
+    gotoxy(27, 13);
+    fgets(p->conteudo.tipo, 20,stdin);
+    fflush(stdin);
+
+    gotoxy(27, 14);
     scanf("%f", &p->conteudo.vl_saldo);
     limparBuffer();
 
-    printf("Digite o novo limite: ");
+    gotoxy(27, 15);
     scanf("%f", &p->conteudo.vl_limite);
     limparBuffer();
 
+    gotoxy(27,16);
+    scanf("%d", &p->conteudo.status);
+    limparBuffer();
+
     printf("\nConta alterada com sucesso!");
+    getch();
 }
 
 
@@ -346,7 +357,7 @@ void consultar(tipoLista *l)
         system("cls");
         tela();
 
-        gotoxy(20, 5);
+        gotoxy(40, 3);
         printf("MENU DE CONSULTA CONTAS BANCARIAS");
 
         gotoxy(20, 9);
@@ -356,42 +367,69 @@ void consultar(tipoLista *l)
         printf("2 - Consulta por Codigo Conta Bancarias");
 
         gotoxy(20, 13);
-        printf("3 - Consulta Ordem Codigo Contas Bancarias");
+        printf("3 - Consultar em ordem numerica");
 
         gotoxy(20, 15);
-        printf("4 - Consultar Ordem Alfabetica Contas Bancarias");
+        printf("4 - Retornar ao Menu Anterior");
 
-        gotoxy(20, 17);
-        printf("5 - Retornar ao Menu Anterior");
 
-        gotoxy(3, 22);
-        printf("MSG.: Digite sua Opcao: ");
+        gotoxy(30, 25);
         scanf("%d", &opcao);
         limparBuffer();
 
         switch (opcao)
         {
             case 1:
-                p = l->primeiro;
+    p = l->primeiro;
 
-                while (p != NULL) {
-                    printf("\nCodigo: %d", p->conteudo.cd_conta);
-                    printf("\nBanco: %s", p->conteudo.banco);
-                    printf("\nAgencia: %d", p->conteudo.agencia);
-                    printf("\nConta: %d", p->conteudo.nm_conta);
-                    printf("\nTipo: %s", p->conteudo.tipo);
-                    printf("\nSaldo: %.2f", p->conteudo.vl_saldo);
-                    printf("\nLimite: %.2f", p->conteudo.vl_limite);
-                    printf("\nStatus: %d\n", p->conteudo.status);
+    if (p == NULL)
+    {
+        system("cls");
+        tela();
+        gotoxy(10, 10);
+        printf("Nenhuma conta cadastrada!");
+        getch();
+        break;
+    }
 
-                    p = p->proximo;
-                }
+    while (p != NULL)
+    {
+        system("cls");
+        tela();
 
-                system("pause");
-                break;
+        gotoxy(20, 3);
+        printf("CONSULTA GERAL DE CONTAS BANCARIAS");
+
+        
+
+        gotoxy(10, 8);
+        printf("Codigo da Conta........: %d", p->conteudo.cd_conta);
+        gotoxy(10, 9);
+        printf("Banco..................: %s", p->conteudo.banco);
+        gotoxy(10, 10);
+        printf("Agencia................: %d", p->conteudo.agencia);
+        gotoxy(10, 11);
+        printf("Numero da Conta........: %d", p->conteudo.nm_conta);
+        gotoxy(10, 12);
+        printf("Tipo da Conta..........: %s", p->conteudo.tipo);
+        gotoxy(10, 13);
+        printf("Saldo..................: R$ %.2f", p->conteudo.vl_saldo);
+        gotoxy(10, 14);
+        printf("Limite.................: R$ %.2f", p->conteudo.vl_limite);
+        gotoxy(10, 15);
+        printf("Status.................: %d", p->conteudo.status);
+
+        getch();
+
+        p = p->proximo;
+    }
+
+    break;
 
             case 2:
-                codigo = pedir_numero("Digite o codigo da conta:");
+            system("cls");
+            tela();
+                codigo = pedir_numero("Digite o codigo da conta:"); 
 
                 p = l->primeiro;
 
@@ -399,41 +437,89 @@ void consultar(tipoLista *l)
                     p = p->proximo;
                 }
 
+
+
                 if (p == NULL) {
+                  gotoxy(17,40);
                     printf("Conta nao encontrada!");
                 }
                 else {
-                    printf("\nCodigo: %d", p->conteudo.cd_conta);
-                    printf("\nBanco: %s", p->conteudo.banco);
-                    printf("\nAgencia: %d", p->conteudo.agencia);
-                    printf("\nConta: %d", p->conteudo.nm_conta);
-                    printf("\nTipo: %s", p->conteudo.tipo);
-                    printf("\nSaldo: %.2f", p->conteudo.vl_saldo);
-                    printf("\nLimite: %.2f", p->conteudo.vl_limite);
-                    printf("\nStatus: %d\n", p->conteudo.status);
+    gotoxy(10, 8);
+    printf("Codigo da Conta........: %d", p->conteudo.cd_conta);
+    gotoxy(10, 9);
+    printf("Banco..................: %s", p->conteudo.banco);
+    gotoxy(10, 10);
+    printf("Agencia................: %d", p->conteudo.agencia);
+    gotoxy(10, 11);
+    printf("Numero da Conta........: %d", p->conteudo.nm_conta);
+    gotoxy(10, 12);
+    printf("Tipo da Conta..........: %s", p->conteudo.tipo);
+    gotoxy(10, 13);
+    printf("Saldo..................: R$ %.2f", p->conteudo.vl_saldo);
+    gotoxy(10, 14);
+    printf("Limite.................: R$ %.2f", p->conteudo.vl_limite);
+    gotoxy(10,15);
+    printf("Status:................: %d", p->conteudo.status);
                 }
-
-                system("pause");
+                getch();
                 break;
+                case 3:
+          
+    p = l->primeiro;
+    int count = 1;
 
-            case 3:
-                printf("Consulta em ordem de codigo.");
-                system("pause");
-                break;
+    if (p == NULL)
+    {
+        gotoxy(10, 10);
+        printf("Nenhuma conta cadastrada!");
+        getch();
+        break;
+    }
 
-            case 4:
-                printf("Consulta em ordem alfabetica.");
-                system("pause");
-                break;
+    while (p != NULL)
+    {
+        system("cls");
+        tela();
 
-            case 5:
+        gotoxy(20, 3);
+        printf("CONSULTA GERAL DE CONTAS BANCARIAS");
+
+        gotoxy(10, 6);
+        printf("Conta numero: %d", count);
+
+        gotoxy(10, 8);
+        printf("Codigo da Conta........: %d", p->conteudo.cd_conta);
+        gotoxy(10, 9);
+        printf("Banco..................: %s", p->conteudo.banco);
+        gotoxy(10, 10);
+        printf("Agencia................: %d", p->conteudo.agencia);
+        gotoxy(10, 11);
+        printf("Numero da Conta........: %d", p->conteudo.nm_conta);
+        gotoxy(10, 12);
+        printf("Tipo da Conta..........: %s", p->conteudo.tipo);
+        gotoxy(10, 13);
+        printf("Saldo..................: R$ %.2f", p->conteudo.vl_saldo);
+        gotoxy(10, 14);
+        printf("Limite.................: R$ %.2f", p->conteudo.vl_limite);
+        gotoxy(10, 15);
+        printf("Status.................: %d", p->conteudo.status);
+
+        getch();
+
+        p = p->proximo;
+        count++;
+    }
+    break;
+                case 4:
                 break;
 
             default:
+            gotoxy(10,17);
                 printf("Opcao invalida!");
-                system("pause");
+                getch();
+                break;
         }
 
-    } while (opcao != 5);
+    } while (opcao != 4);
 }
 
