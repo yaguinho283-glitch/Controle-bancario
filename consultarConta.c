@@ -124,12 +124,12 @@ void consultar(tipoLista *l)
                 }
                 getch();
                 break;
-                case 3:
-          
-    p = l->primeiro;
-    int count = 1;
+          case 3:
+{
+    int menor, codigoAnterior = -1, count = 1;
+    TipoApontador aux;
 
-    if (p == NULL)
+    if (l->primeiro == NULL)
     {
         gotoxy(10, 10);
         printf("Nenhuma conta cadastrada!");
@@ -137,40 +137,62 @@ void consultar(tipoLista *l)
         break;
     }
 
-    while (p != NULL)
+    do
     {
-        system("cls");
-        tela();
+        menor = 999999;
+        p = NULL;
+        aux = l->primeiro;
 
-        gotoxy(20, 3);
-        printf("CONSULTA GERAL DE CONTAS BANCARIAS");
+        while (aux != NULL)
+        {
+            if (aux->conteudo.cd_conta > codigoAnterior &&
+                aux->conteudo.cd_conta < menor)
+            {
+                menor = aux->conteudo.cd_conta;
+                p = aux;
+            }
 
-        gotoxy(10, 6);
-        printf("Conta numero: %d", count);
+            aux = aux->proximo;
+        }
 
-        gotoxy(10, 8);
-        printf("Codigo da Conta........: %d", p->conteudo.cd_conta);
-        gotoxy(10, 9);
-        printf("Banco..................: %s", p->conteudo.banco);
-        gotoxy(10, 10);
-        printf("Agencia................: %d", p->conteudo.agencia);
-        gotoxy(10, 11);
-        printf("Numero da Conta........: %d", p->conteudo.nm_conta);
-        gotoxy(10, 12);
-        printf("Tipo da Conta..........: %s", p->conteudo.tipo);
-        gotoxy(10, 13);
-        printf("Saldo..................: R$ %.2f", p->conteudo.vl_saldo);
-        gotoxy(10, 14);
-        printf("Limite.................: R$ %.2f", p->conteudo.vl_limite);
-        gotoxy(10, 15);
-        printf("Status.................: %d", p->conteudo.status);
+        if (p != NULL)
+        {
+            system("cls");
+            tela();
 
-        getch();
+            gotoxy(20, 3);
+            printf("CONSULTA EM ORDEM NUMERICA");
 
-        p = p->proximo;
-        count++;
-    }
+            gotoxy(10, 6);
+            printf("Conta numero: %d", count);
+
+            gotoxy(10, 8);
+            printf("Codigo da Conta........: %d", p->conteudo.cd_conta);
+            gotoxy(10, 9);
+            printf("Banco..................: %s", p->conteudo.banco);
+            gotoxy(10, 10);
+            printf("Agencia................: %d", p->conteudo.agencia);
+            gotoxy(10, 11);
+            printf("Numero da Conta........: %d", p->conteudo.nm_conta);
+            gotoxy(10, 12);
+            printf("Tipo da Conta..........: %s", p->conteudo.tipo);
+            gotoxy(10, 13);
+            printf("Saldo..................: R$ %.2f", p->conteudo.vl_saldo);
+            gotoxy(10, 14);
+            printf("Limite.................: R$ %.2f", p->conteudo.vl_limite);
+            gotoxy(10, 15);
+            printf("Status.................: %d", p->conteudo.status);
+
+            codigoAnterior = menor;
+            count++;
+
+            getch();
+        }
+
+    } while (p != NULL);
+
     break;
+}
                 case 4:
                 break;
 
