@@ -59,4 +59,7 @@ void remover_inicio(tipoLista *l);
 
 void remover_posicao(tipoLista *l, int posicao);
 
+void alterar(tipoLista *l);
+
+void consultar(tipoLista *l);
 #endif

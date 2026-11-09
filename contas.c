@@ -286,3 +286,154 @@ if (posicao == 1) {
   }
   free(p);
 }
+
+void alterar(tipoLista *l)
+{
+    TipoApontador p;
+    int codigo;
+
+    if (l->primeiro == NULL) {
+        printf("Lista vazia!");
+        return;
+    }
+
+    codigo = pedir_numero("Digite o codigo da conta que deseja alterar:");
+
+    p = l->primeiro;
+
+    while (p != NULL && p->conteudo.cd_conta != codigo) {
+        p = p->proximo;
+    }
+
+    if (p == NULL) {
+        printf("Conta nao encontrada!");
+        return;
+    }
+
+    system("cls");
+    tela();
+
+    printf("\nDigite o novo banco: ");
+    scanf(" %49[^\n]", p->conteudo.banco);
+    limparBuffer();
+
+    printf("Digite a nova agencia: ");
+    scanf("%d", &p->conteudo.agencia);
+    limparBuffer();
+
+    printf("Digite o novo numero da conta: ");
+    scanf("%d", &p->conteudo.nm_conta);
+    limparBuffer();
+
+    printf("Digite o novo saldo: ");
+    scanf("%f", &p->conteudo.vl_saldo);
+    limparBuffer();
+
+    printf("Digite o novo limite: ");
+    scanf("%f", &p->conteudo.vl_limite);
+    limparBuffer();
+
+    printf("\nConta alterada com sucesso!");
+}
+
+
+void consultar(tipoLista *l)
+{
+    int opcao, codigo;
+    TipoApontador p;
+
+    do {
+        system("cls");
+        tela();
+
+        gotoxy(20, 5);
+        printf("MENU DE CONSULTA CONTAS BANCARIAS");
+
+        gotoxy(20, 9);
+        printf("1 - Consulta Geral Contas Bancarias");
+
+        gotoxy(20, 11);
+        printf("2 - Consulta por Codigo Conta Bancarias");
+
+        gotoxy(20, 13);
+        printf("3 - Consulta Ordem Codigo Contas Bancarias");
+
+        gotoxy(20, 15);
+        printf("4 - Consultar Ordem Alfabetica Contas Bancarias");
+
+        gotoxy(20, 17);
+        printf("5 - Retornar ao Menu Anterior");
+
+        gotoxy(3, 22);
+        printf("MSG.: Digite sua Opcao: ");
+        scanf("%d", &opcao);
+        limparBuffer();
+
+        switch (opcao)
+        {
+            case 1:
+                p = l->primeiro;
+
+                while (p != NULL) {
+                    printf("\nCodigo: %d", p->conteudo.cd_conta);
+                    printf("\nBanco: %s", p->conteudo.banco);
+                    printf("\nAgencia: %d", p->conteudo.agencia);
+                    printf("\nConta: %d", p->conteudo.nm_conta);
+                    printf("\nTipo: %s", p->conteudo.tipo);
+                    printf("\nSaldo: %.2f", p->conteudo.vl_saldo);
+                    printf("\nLimite: %.2f", p->conteudo.vl_limite);
+                    printf("\nStatus: %d\n", p->conteudo.status);
+
+                    p = p->proximo;
+                }
+
+                system("pause");
+                break;
+
+            case 2:
+                codigo = pedir_numero("Digite o codigo da conta:");
+
+                p = l->primeiro;
+
+                while (p != NULL && p->conteudo.cd_conta != codigo) {
+                    p = p->proximo;
+                }
+
+                if (p == NULL) {
+                    printf("Conta nao encontrada!");
+                }
+                else {
+                    printf("\nCodigo: %d", p->conteudo.cd_conta);
+                    printf("\nBanco: %s", p->conteudo.banco);
+                    printf("\nAgencia: %d", p->conteudo.agencia);
+                    printf("\nConta: %d", p->conteudo.nm_conta);
+                    printf("\nTipo: %s", p->conteudo.tipo);
+                    printf("\nSaldo: %.2f", p->conteudo.vl_saldo);
+                    printf("\nLimite: %.2f", p->conteudo.vl_limite);
+                    printf("\nStatus: %d\n", p->conteudo.status);
+                }
+
+                system("pause");
+                break;
+
+            case 3:
+                printf("Consulta em ordem de codigo.");
+                system("pause");
+                break;
+
+            case 4:
+                printf("Consulta em ordem alfabetica.");
+                system("pause");
+                break;
+
+            case 5:
+                break;
+
+            default:
+                printf("Opcao invalida!");
+                system("pause");
+        }
+
+    } while (opcao != 5);
+}
+

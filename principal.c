@@ -54,13 +54,15 @@ int main()
         case 6:
         remover_posicao(&lista, posicao);
           break;
-        case 7:
+        case 7:     
+        alterar(&lista);
           break;
-
         case 8:
+        consultar(&lista);
           break;
-
         case 9:
+            gravar(&lista);
+            break;
           break;
         }
       } while (countMenu2 != 9);
