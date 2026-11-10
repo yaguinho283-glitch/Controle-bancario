@@ -1,3 +1,5 @@
+https://github.com/yaguinho283-glitch/Controle-bancario
+
 # Sistema de Controle Bancário em C
 
 Projeto acadêmico desenvolvido em linguagem C para a disciplina de Estrutura de Dados da UniCV. O sistema permite realizar o gerenciamento de contas bancárias e suas respectivas movimentações, utilizando estruturas de dados dinâmicas e armazenamento em arquivos.
