@@ -1,8 +1,8 @@
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:29/10/2026
     Equipe: Suellen Assunção Rodrigues        RA: 436912-2026
-            Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+            Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: Criar um sistema para gerenciar contas correntes e movimentação bancaria.
     Subfunção: Chamar as funções para ser usado em outras partes do codigo
 */
@@ -14,8 +14,6 @@
 #include <stdlib.h>
 #include <conio.h>
 #include <windows.h>
-
-
 
 typedef struct
 {
@@ -44,9 +42,8 @@ typedef struct
   TipoApontador ultimo;
 } tipoLista;
 
-
-
-typedef struct {
+typedef struct
+{
   int sequencial;
   int cd_conta;
   char dt_movimento[11];
@@ -58,19 +55,17 @@ typedef struct {
 
 typedef struct movimentacao *TipoApontadorMov;
 
-typedef struct movimentacao {
+typedef struct movimentacao
+{
   dadosMovimentacao conteudo;
   TipoApontadorMov proximo;
 } movimentacao;
 
-typedef struct {
+typedef struct
+{
   TipoApontadorMov primeiro;
   TipoApontadorMov ultimo;
 } tipoListaMov;
-
-
-
-
 
 void gotoxy(int x, int y);
 
@@ -112,8 +107,6 @@ void limpador();
 
 void telaMenuF();
 
-
-
 int proximo_sequencial(tipoListaMov *l);
 TipoApontador buscar_conta(tipoLista *l, int codigo);
 int por_final_mov(tipoListaMov *l, dadosMovimentacao mov);
@@ -128,6 +121,4 @@ void consultar_mov(tipoLista *contas, tipoListaMov *movs, int codigo);
 void menu_movimentacoes(tipoLista *contas, tipoListaMov *movs);
 void transferir(tipoLista *contas, tipoListaMov *movs);
 
-
 #endif
-

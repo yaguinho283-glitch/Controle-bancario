@@ -1,8 +1,8 @@
 
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:09/11/2026
-    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: trasnforma a data digitada em data mas tudo em uma variavel só
     Subfunção: exibe as informações de Conta para movimentacoes
 */

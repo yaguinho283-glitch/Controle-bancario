@@ -1,7 +1,7 @@
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:09/11/2026
-    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: trasnforma a data digitada em data mas tudo em uma variavel só
     Subfunção: gerencia a tela para cadastrar depositos e saques em uma conta bancaria
 */
@@ -23,7 +23,7 @@ void debito_credito(tipoLista *contas, tipoListaMov *movs)
     system("cls");
     tela();
 
-    gotoxy(2,3);
+    gotoxy(2, 3);
     printf("                                 CADASTRAR MOVIMENTACOES BANCARIAS                                   ");
 
     gotoxy(10, 8);
@@ -56,13 +56,12 @@ void debito_credito(tipoLista *contas, tipoListaMov *movs)
     system("cls");
     tela();
 
-    gotoxy(2,3 );
+    gotoxy(2, 3);
     printf("                                       CADASTRAR MOVIMENTACOES BANCARIAS                           ");
 
     exibir_conta(conta);
 
-
-    gotoxy(1,15);
+    gotoxy(1, 15);
     printf("+------------------------------------------------------------------------------------------------------+");
     gotoxy(10, 17);
     printf("1 - Credito");
@@ -94,12 +93,12 @@ void debito_credito(tipoLista *contas, tipoListaMov *movs)
     system("cls");
     tela();
 
-    gotoxy(2,3);
+    gotoxy(2, 3);
     printf("                                   CADASTRAR MOVIMENTACOES BANCARIAS                               ");
 
     exibir_conta(conta);
 
-    gotoxy(1,15);
+    gotoxy(1, 15);
     printf("+------------------------------------------------------------------------------------------------------+");
     gotoxy(10, 17);
     printf("1 - Data Movimentacao:");

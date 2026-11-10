@@ -2,9 +2,9 @@
 
 #include "funcoes.h"
 
+void limpador()
+{
 
-void limpador() {
-
-  gotoxy(2,25);
+  gotoxy(2, 25);
   printf("                                                                                                ");
 }

@@ -1,10 +1,9 @@
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:01/11/2026
-    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: le o arquivo chamado Contas.dat dentro do computador
 */
-
 
 #include "funcoes.h"
 

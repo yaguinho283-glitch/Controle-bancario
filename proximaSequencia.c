@@ -1,11 +1,10 @@
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:08/11/2026
-    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: Criar um sistema para gerenciar contas correntes e movimentação bancaria.
     Subfunção:  descobre qual será o proximo numero de identificacao disponivel para o proximo registro
 */
-
 
 #include "funcoes.h"
 

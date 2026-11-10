@@ -1,13 +1,12 @@
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:09/11/2026
-    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: trasnforma a data digitada em data mas tudo em uma variavel só
     Subfunção: realiza a transferincia de valores entre 2 contas bancarias
 */
 
-#include "funcoes.h" 
-
+#include "funcoes.h"
 
 void transferir(tipoLista *contas, tipoListaMov *movs)
 {

@@ -1,14 +1,13 @@
 
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:09/11/2026
-    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: Criar um sistema para gerenciar contas correntes e movimentação bancaria.
-    Subfunção: insere a movimentacao no final da lista 
+    Subfunção: insere a movimentacao no final da lista
 */
 
 #include "funcoes.h"
-
 
 int por_final_mov(tipoListaMov *l, dadosMovimentacao mov)
 {

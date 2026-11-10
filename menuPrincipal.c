@@ -1,12 +1,11 @@
 
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:01/11/2026
-    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: Criar um sistema para gerenciar contas correntes e movimentação bancaria.
     Subfunção: fazer o usuario escolher entre contas e movimentacoes
 */
-
 
 #include "funcoes.h"
 

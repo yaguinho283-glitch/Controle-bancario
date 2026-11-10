@@ -12,7 +12,6 @@
 void gotoxy(int x, int y)
 {
     COORD coordenada;
-
     coordenada.X = (SHORT)x;
     coordenada.Y = (SHORT)y;
 

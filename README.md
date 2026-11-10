@@ -80,25 +80,25 @@ O projeto foi desenvolvido de maneira modular, separando as funções em diferen
 
 Principais arquivos:
 
-| Arquivo | Responsabilidade |
-|---|---|
-| `principal.c` | Inicialização do sistema |
-| `funcoes.h` | Estruturas, declarações e protótipos |
-| `menuPrincipal.c` | Menu principal |
-| `menuMov.c` | Menu de movimentações |
-| `gotoxy.c` | Posicionamento do cursor no console |
-| `tela.c` | Elementos visuais das telas |
-| `telaBancaria.c` | Interface bancária |
-| `telaCliente.c` | Interface de clientes |
-| `gravarConta.c` | Gravação dos dados das contas |
-| `leituraConta.c` | Leitura das contas armazenadas |
-| `gravarMov.c` | Gravação das movimentações |
-| `leituraMov.c` | Leitura das movimentações armazenadas |
-| `buscarConta.c` | Busca de contas |
-| `consultarConta.c` | Consulta de contas |
-| `consultarMov.c` | Consulta de movimentações |
-| `debitoCredito.c` | Operações de débito e crédito |
-| `transferir.c` | Transferências entre contas |
+    Arquivo               Responsabilidade 
+
+| `principal.c`         Inicialização do sistema 
+| `funcoes.h`       Estruturas, declarações e protótipos 
+| `menuPrincipal.c`       Menu principal 
+| `menuMov.c`           Menu de movimentações 
+| `gotoxy.c`        Posicionamento do cursor no console 
+| `tela.c`          Elementos visuais das telas 
+| `telaBancaria.c`      Interface bancária 
+| `telaCliente.c`      Interface de clientes 
+| `gravarConta.c`      Gravação dos dados das contas 
+| `leituraConta.c`     Leitura das contas armazenadas 
+| `gravarMov.c`      Gravação das movimentações 
+| `leituraMov.c`    Leitura das movimentações armazenadas 
+| `buscarConta.c`          Busca de contas 
+| `consultarConta.c`     Consulta de contas 
+| `consultarMov.c`       Consulta de movimentações 
+| `debitoCredito.c`    Operações de débito e crédito 
+| `transferir.c`      Transferências entre contas 
 
 As demais funções auxiliares também estão separadas em seus respectivos arquivos `.c`.
 

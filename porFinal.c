@@ -1,7 +1,7 @@
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:05/11/2026
-    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: Criar um sistema para gerenciar contas correntes e movimentação bancaria.
     Subfunção: coloca a informação digitada pelo usuario no fim da lista e caso não tenha nenhuma faz com que a primeira seja a ultima
 */

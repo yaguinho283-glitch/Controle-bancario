@@ -1,13 +1,12 @@
-/*  
-    Autor:Yago Gabriel  
+/*
+    Autor:Yago Gabriel
     Data:05/11/2026
-    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026  
+    Equipe: Yago Gabriel Magalhães Cavalheiro RA:440875-2026
     Objetivo: Criar um sistema para gerenciar contas correntes e movimentação bancaria.
     Subfunção: permite o usuario digitar um numero para que entre na lista com as informacoes inseridas pelo proprio
 */
 
 #include "funcoes.h"
-
 
 void por_posicao(tipoLista *l, dadosConta conta, int posicao)
 {
